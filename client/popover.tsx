@@ -516,7 +516,9 @@ export function AnnotationsListView({
                       {item.selectedText}
                     </Text>
 
-                    <Text style={styles.sectionLabel}>User comment:</Text>
+                    {isEditing || item.comment.length > 0 ? (
+                      <Text style={styles.sectionLabel}>User comment:</Text>
+                    ) : null}
                     {isEditing ? (
                       <View style={{ gap: 6 }}>
                         <TextInput
@@ -547,9 +549,7 @@ export function AnnotationsListView({
                       </View>
                     ) : item.comment.length > 0 ? (
                       <Text style={styles.commentText}>{item.comment}</Text>
-                    ) : (
-                      <Text style={styles.emptyCommentText}>No comment</Text>
-                    )}
+                    ) : null}
                   </View>
                 </View>
               </View>
