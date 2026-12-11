@@ -61,6 +61,17 @@ npm run typecheck
 paseo plugin reload paseo-annotation
 ```
 
+### Auto-Restore Across Managed Config Resets
+
+On boxes where `paseo` regenerates `~/.paseo/config.json` on startup or update, run the idempotent helper script (e.g. from a `systemd --user` timer):
+
+```bash
+node scripts/ensure-installed.mjs
+node scripts/ensure-installed.mjs --dry-run --json
+```
+
+When `pluginsEnabled` is already `true` and `paseo-annotation` is already `running`, it exits immediately as a no-op; otherwise it re-enables plugins, reloads Paseo, and reinstalls or reloads the plugin automatically.
+
 ## Development
 
 ```bash
